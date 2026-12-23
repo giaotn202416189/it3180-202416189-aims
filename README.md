@@ -4,3 +4,5 @@
 
 - Sinh viên: Trần Ngọc Giao – MSSV 202416189
 - Chạy chương trình: `python main.py`
+
+Python requirement: Python 3.10 or higher.
