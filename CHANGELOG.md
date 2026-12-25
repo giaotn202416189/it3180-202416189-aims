@@ -1,6 +1,11 @@
-## [Unreleased]
+## [1.1.0] - 2026-12-25
 
-## [1.0.0] - 2026-12-25
+### Added
+- Add search by category functionality.
+- Add unit tests for searching DVDs by category.
+
+
+## [1.1.0] - 2026-12-25
 
 ### Added
 - Cart.print_cart(), search_by_title(), total_cost_with_discount() ...
