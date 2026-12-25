@@ -33,3 +33,14 @@ class Cart:
         
         for dvd in self.items:
             print(dvd)
+
+    def total_cost_with_discount(self, percent):
+        # Kiểm tra phần trăm giảm giá hợp lệ
+        if not 0 <= percent <= 100:
+            raise ValueError("Discount percent must be between 0 and 100")
+
+        # Tính tổng tiền trước khi giảm giá
+        total = self.total_cost()
+
+        # Tính tổng tiền sau khi giảm giá
+        return total * (1 - percent / 100)
