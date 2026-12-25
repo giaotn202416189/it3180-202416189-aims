@@ -33,3 +33,7 @@ class Cart:
         
         for dvd in self.items:
             print(dvd)
+
+    def total_cost_with_discount(self, percent):
+        total = self.total_cost()
+        return total * percent / 100
