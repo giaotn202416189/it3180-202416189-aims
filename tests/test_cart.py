@@ -32,6 +32,38 @@ class TestCart(unittest.TestCase):
         self.assertFalse(cart.add_dvd(dvd))
         self.assertEqual(len(cart.items), 20)
 
+    def test_total_cost_with_discount(self):
+        cart = Cart()
+
+        dvd = DigitalVideoDisc(
+            "DVD 1",
+            "Action",
+            "Director",
+            120,
+            100.0
+        )
+        cart.add_dvd(dvd)
+
+        # Tổng tiền 100, giảm giá 20% phải còn 80
+        self.assertEqual(cart.total_cost_with_discount(20), 80.0)
+
+
+    def test_discount_percent_over_100(self):
+        cart = Cart()
+
+        dvd = DigitalVideoDisc(
+            "DVD 1",
+            "Action",
+            "Director",
+            120,
+            100.0
+        )
+        cart.add_dvd(dvd)
+
+        # Phần trăm giảm giá trên 100 phải báo lỗi
+        with self.assertRaises(ValueError):
+            cart.total_cost_with_discount(150)
+
 
 if __name__ == "__main__":
     unittest.main()
